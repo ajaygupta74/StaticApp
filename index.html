@@ -103,9 +103,8 @@ async function fetchTree(c) {
 function listSites(entries, base) {
   const prefix = base ? base.replace(/^\/|\/$/g, '') + '/' : '';
   const names = entries
-    .filter(entry => entry.type === 'blob' && entry.path.startsWith(prefix + 'sites/'))
+    .filter(entry => entry.path.startsWith(prefix + 'sites/'))
     .map(entry => entry.path.slice((prefix + 'sites/').length).split('/'))
-    .filter(parts => parts.length === 2 && parts[1] === 'index.html')
     .map(parts => parts[0]);
   return [...new Set(names)].sort(byName);
 }
@@ -132,7 +131,7 @@ async function render() {
   }
   const name = CONFIG.title || ctx.repo;
   $('title').textContent = name; document.title = name;
-  if (!sites.length) return setState('<strong>No sites yet</strong>Add site folders with an <code>index.html</code> inside <code>sites/</code>.');
+  if (!sites.length) return setState('<strong>No sites yet</strong>Add site folders under <code>sites/</code>.');
   $('root').innerHTML = '<div class="grid">' + sites.map(site =>
     `<a class="card" data-n="${esc(site.toLowerCase())}" href="${here}sites/${encodeURIComponent(site)}/index.html">` +
     `<span class="name">${esc(site)}</span></a>`).join('') + '</div>';
